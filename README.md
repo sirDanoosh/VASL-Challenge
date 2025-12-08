@@ -1,158 +1,80 @@
-# 🎮 ReactJS Code Challenges – Game Edition
+# 🧠 Memory Card Game (React Challenge)
 
-Welcome!  
-This repository is used as a **code challenge** for front-end / React developers who want to join our team.
-
-You will choose **one** of the games below, implement it using **React** (and optionally TypeScript, CSS/Tailwind, etc.), and submit your solution as a **Pull Request**.
+A fun and interactive **Memory Card Game** (also known as Concentration) built with **React** and **TypeScript**. The goal is to match all card pairs before the timer runs out across multiple difficulty levels.
 
 ---
 
-## 📌 Available Challenges
+## 🔥 Features
 
-Detailed descriptions are in [`CHALLENGES.md`](./CHALLENGES.md), but here’s the list:
-
-1. Tic-Tac Strategy
-2. Memory Card Flip Game
-3. Color Guessing Game
-4. Sliding Puzzle (15 Puzzle)
-5. Knight’s Hunt on the Chessboard
-6. Minesweeper (Mine-Sweeper Game)
-7. Conway’s Game of Life
-
-Pick **one** that fits your skills and interests best.  
-Implementing more than one is optional but not required.
+* **Multiple Difficulty Levels:** Challenge yourself with different grid sizes:
+    * **4x4** (Easy)
+    * **6x6** (Medium)
+    * **8x8** (Hard)
+* **Countdown Before Game Starts:** A 3-second visual countdown to prepare the player.
+* **Real-Time Game Timer:** Each mode is timed, adding a layer of challenge.
+* **Win / Lose Modal System:** Clear feedback and options to restart or return home upon game completion.
+* **Global Score Tracking:** Your persistent score is tracked across games using the **Context API**.
+* **Smooth Animations and Hover Effects:** Engaging card flip and hover transitions for a polished feel.
+* **Fully Responsive UI:** Optimized layout for seamless play on different screen sizes.
 
 ---
 
-## 🧱 Tech Requirements
+## 🛠 Tech Stack
 
-- Must use **React** (plain React, Vite, CRA, Next.js, etc. are all acceptable).
-- You **may** use:
-  - TypeScript
-  - CSS / SCSS / CSS Modules / Tailwind
-  - Any UI library (MUI, shadcn, etc.)
-- Keep it **simple, readable, and maintainable**. We care more about:
-  - Clean code and structure
-  - Good state management and logic
-  - Reusable components
-  - Reasonable folder structure
-  - Clear UX and reasonable styling
-
-No need for pixel-perfect designs or heavy architecture. Clarity > complexity.
+* **Frontend Framework:** React (using functional components and Hooks like `useEffect`, `useState`, and `useParams`).
+* **Language:** **TypeScript** for type safety and better code organization.
+* **Routing:** React Router DOM for managing application views (Home, Game/:mode).
+* **State Management:** **Context API** for global state persistence (score).
+* **Styling:** **Tailwind CSS** for rapid and utility-first styling.
 
 ---
 
-## 📂 Project Structure & Naming
+## 🧩 Game Rules
 
-1. **Fork** this repository to your own GitHub account.
-2. In the root of your fork, create a folder named:
-
-   ```txt
-   yourName-challengeName
-   ```
-
-   Examples:
-
-   ```txt
-   alexSmith-tic-tac-strategy
-   johnDoe-game-of-life
-   ```
-
-3. Inside that folder, create your project:
-
-   ```txt
-   yourName-challengeName/
-   ├─ README.md          // how to run, tech stack, notes
-   ├─ package.json
-   ├─ src/
-   └─ ...
-   ```
-
-You can use any React setup you prefer, as long as we can run it locally.
+* Click on two cards to reveal them.
+* If both cards **match** (have the same symbol), they stay visible, and you gain a point.
+* If they **don't match**, they automatically flip back after a short delay (1 second).
+* The objective is to complete the entire board (match all pairs) before the game timer reaches zero.
 
 ---
 
-## ▶️ Candidate README Requirements
+## ⚙️ Design Decisions
 
-Inside **your** project folder (`yourName-challengeName/README.md`), please describe:
-
-- Which challenge you implemented
-- Your chosen tech stack (React + anything else)
-- How to install and run the project, for example:
-
-  ```bash
-  npm install
-  npm run dev
-  ```
-
-- Any assumptions, limitations, or known issues
-- Optional: What you would improve with more time
-
-We should be able to clone your fork, install, and run the game with minimal effort.
+* **Global State:** Used the **Context API** (`GameContextProvider`) to manage and persist the player's overall score across different game sessions.
+* **Card Shuffling:** Cards are randomly shuffled using a custom `sortChange` function (a standard array shuffle implementation) every time a new game starts.
+* **Dynamic Layout:** **Grid size** (`cardsGridStyles`) and the **starting timer** are dynamically set based on the difficulty mode selected from the URL parameter (`/game/:mode`).
+* **UI/UX:** Utilized a dark theme with vibrant purple/blue accents and subtle shadow effects powered by Tailwind CSS for a clean, modern, and focused playing experience.
 
 ---
 
-## 🚀 Submission Process
+## 🚀 Future Improvements
 
-1. **Fork** this repository.
-2. Create your folder as described above.
-3. Implement your chosen game.
-4. Make sure everything runs locally without errors or failing builds.
-5. Commit your changes with meaningful commit messages.
-6. Push your changes to your fork.
-7. Open a **Pull Request** to this repository’s `main` branch.
-8. Submit your CV to our job-position
-
-Please read [`SUBMISSION_GUIDE.md`](./SUBMISSION_GUIDE.md) for detailed PR instructions, naming, and expectations.
+* **Card Flip Animations:** Implement more sophisticated 3D flip animations for the cards.
+* **Sound Effects:** Add subtle sounds for card flips, matches, wins, and losses to enhance engagement.
+* **High Score Persistence:** Use **LocalStorage** to store the global score permanently, even after the browser is closed.
+* **Leaderboard System:** Implement a simple in-game leaderboard to track and display top scores for each mode.
 
 ---
 
-## ✅ What We Evaluate
+## ▶️ How to Run
 
-We’ll look at:
+Follow these steps to get the game running locally:
 
-- Code structure & readability
-- Component design and reusability
-- State management (hooks, context, etc.)
-- Handling of edge cases
-- UX / UI clarity and feedback
-- How you handle game rules and constraints
-- Commit history (nice to have, not mandatory)
+1.  **Clone the repository:**
+    ```bash
+    git clone [YOUR_REPOSITORY_URL]
+    cd memory-card-game
+    ```
 
-We are **not** expecting a production-ready app, but we want to see how you think, design, and write front-end code.
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    # or use yarn if preferred
+    ```
 
----
+3.  **Start the development server:**
+    ```bash
+    npm run dev
+    ```
 
-## ⏱ Time Expectations
-
-We don’t expect you to spend a huge amount of time on this.
-
-- Focus on:
-  - Completing the **core game logic**
-  - Having a **working UI**
-  - Writing **clean, understandable** code
-
-Polish is welcome but secondary to clarity and correctness.
-
----
-
-## 🧠 Ambiguities & Assumptions
-
-If anything in the challenge description feels unclear or missing:
-
-- Make a reasonable assumption.
-- Document it in your project `README.md` or your Pull Request description.
-
-Creativity, initiative, and good communication are highly appreciated.
-
----
-
-## 🛠 Notes
-
-- You may use any additional libraries, but **simpler is usually better**.
-- Do not use AI-generated code without understanding and owning it.
-- Make sure your code reflects your own skills and style.
-
----
-
-Happy coding! We’re excited to see what you build. 🚀
+The game should now be accessible in your browser at the local host address provided (e.g., `http://localhost:5173`).
