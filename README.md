@@ -78,3 +78,12 @@ Follow these steps to get the game running locally:
     ```
 
 The game should now be accessible in your browser at the local host address provided (e.g., `http://localhost:5173`).
+
+---
+
+##  Be in touch
+* **Email:** mohammadjahann2@gmail.com
+* **Phone:** 09397608409
+
+
+---
