@@ -1,158 +1,226 @@
-# 🎮 ReactJS Code Challenges – Game Edition
+# Tic-Tac-Toe (XO Game) - Technical Challenge
 
-Welcome!  
-This repository is used as a **code challenge** for front-end / React developers who want to join our team.
+## 📋 Challenge Implemented
 
-You will choose **one** of the games below, implement it using **React** (and optionally TypeScript, CSS/Tailwind, etc.), and submit your solution as a **Pull Request**.
+I implemented a **Tic-Tac-Toe (XO) game** with the following advanced features:
 
----
+### ✅ Core Requirements Met:
 
-## 📌 Available Challenges
+- **3x3 game board** using flex layout with proper borders
+- **Alternating turns** between X and O players (starts with X, then alternates)
+- **Win detection** for all patterns (horizontal, vertical, diagonal)
+- **Draw detection** when board is full
+- **Game reset** on click after game ends
+- **Visual feedback** for winning cells
+- **Game statistics** tracking
+- **Responsive design** for all screen sizes
 
-Detailed descriptions are in [`CHALLENGES.md`](./CHALLENGES.md), but here’s the list:
+### 🚀 Advanced Features Added:
 
-1. Tic-Tac Strategy
-2. Memory Card Flip Game
-3. Color Guessing Game
-4. Sliding Puzzle (15 Puzzle)
-5. Knight’s Hunt on the Chessboard
-6. Minesweeper (Mine-Sweeper Game)
-7. Conway’s Game of Life
+- **Persian (Farsi) language support** - Full UI translation for Iranian users
+- **Alternating starting players** - Each new game starts with the opposite player of the winner
+- **Winning line highlighting** - Only the winning cells are highlighted (not all cells of the winner)
+- **Smooth animations** - No layout jumps, all transitions are animated
+- **Persian numbers support** - All numbers automatically converted to Persian numerals
+- **Game history tracking** - Complete history of all games played
+- **Detailed statistics** - Win rates, starter statistics, pattern analysis
 
-Pick **one** that fits your skills and interests best.  
-Implementing more than one is optional but not required.
+## 🛠️ Tech Stack
 
----
+### Core Technologies:
 
-## 🧱 Tech Requirements
+- **Next.js 15.5.4** - React framework with App Router
+- **React 19.1.0** - Latest React version
+- **TypeScript** - Type safety throughout the application
+- **Tailwind CSS** - Utility-first CSS framework
 
-- Must use **React** (plain React, Vite, CRA, Next.js, etc. are all acceptable).
-- You **may** use:
-  - TypeScript
-  - CSS / SCSS / CSS Modules / Tailwind
-  - Any UI library (MUI, shadcn, etc.)
-- Keep it **simple, readable, and maintainable**. We care more about:
-  - Clean code and structure
-  - Good state management and logic
-  - Reusable components
-  - Reasonable folder structure
-  - Clear UX and reasonable styling
+### Additional Libraries:
 
-No need for pixel-perfect designs or heavy architecture. Clarity > complexity.
+- **Zustand 5.0.8** - State management (optional, ready for scale)
+- **IDB 8.0.3** - IndexedDB wrapper (prepared for offline persistence)
+- **React Loading Skeleton** - Loading state placeholders
+- **React Multi Date Picker** - Date selection components (for future features)
 
----
+### Persian Language Support:
 
-## 📂 Project Structure & Naming
+- **Sahel Font** - Persian/Arabic-optimized font
+- **CSS font-feature-settings** - Automatic Persian numeral conversion
+- **RTL layout** - Full right-to-left support
 
-1. **Fork** this repository to your own GitHub account.
-2. In the root of your fork, create a folder named:
+## 🚀 Installation & Running
 
-   ```txt
-   yourName-challengeName
-   ```
+### Prerequisites:
 
-   Examples:
+- Node.js 18+ (recommended: 20.x)
+- npm or yarn package manager
 
-   ```txt
-   alexSmith-tic-tac-strategy
-   johnDoe-game-of-life
-   ```
+### Quick Start:
 
-3. Inside that folder, create your project:
+```bash
+# 1. Clone the repository
+git clone <repository-url>
+cd <project-folder>
 
-   ```txt
-   yourName-challengeName/
-   ├─ README.md          // how to run, tech stack, notes
-   ├─ package.json
-   ├─ src/
-   └─ ...
-   ```
+# 2. Install dependencies
+npm install
+# or
+yarn install
 
-You can use any React setup you prefer, as long as we can run it locally.
+# 3. Run the development server
+npm run dev
+# or
+yarn dev
+```
 
----
+### Build for Production:
 
-## ▶️ Candidate README Requirements
+```bash
+# Build the application
+npm run build
 
-Inside **your** project folder (`yourName-challengeName/README.md`), please describe:
+# Start the production server
+npm start
+```
 
-- Which challenge you implemented
-- Your chosen tech stack (React + anything else)
-- How to install and run the project, for example:
+### Access the Application:
 
-  ```bash
-  npm install
-  npm run dev
-  ```
+- Open your browser and navigate to `http://localhost:3000`
+- The game will be running and ready to play
 
-- Any assumptions, limitations, or known issues
-- Optional: What you would improve with more time
+## 📱 How to Play
 
-We should be able to clone your fork, install, and run the game with minimal effort.
+1. **Start the Game**: First game starts with X player
+2. **Take Turns**: Click on any empty cell to place your mark (X or O)
+3. **Win Condition**: Get 3 of your marks in a row (horizontal, vertical, or diagonal)
+4. **Draw Condition**: If all 9 cells are filled with no winner
+5. **Next Game**: After game ends, click anywhere to start a new game
+6. **Starter Rotation**: Next game starts with the opposite player
 
----
+### Game Rules:
 
-## 🚀 Submission Process
+- X always goes first in the first game
+- After each game, the starting player alternates
+- Winning cells are highlighted with animation
+- Game statistics are tracked in real-time
 
-1. **Fork** this repository.
-2. Create your folder as described above.
-3. Implement your chosen game.
-4. Make sure everything runs locally without errors or failing builds.
-5. Commit your changes with meaningful commit messages.
-6. Push your changes to your fork.
-7. Open a **Pull Request** to this repository’s `main` branch.
-8. Submit your CV to our job-position
+## ⚠️ Assumptions & Limitations
 
-Please read [`SUBMISSION_GUIDE.md`](./SUBMISSION_GUIDE.md) for detailed PR instructions, naming, and expectations.
+### Assumptions:
 
----
+1. **Single Player Mode**: The game is designed for two players taking turns on the same device
+2. **Persian Audience**: UI is fully translated to Persian with RTL layout
+3. **Modern Browsers**: Uses modern CSS features (flexbox, CSS grid, CSS animations)
+4. **No Backend Required**: All game state is managed in the frontend
 
-## ✅ What We Evaluate
+### Current Limitations:
 
-We’ll look at:
+1. **No AI Opponent**: Currently only supports two human players
+2. **No Online Multiplayer**: Limited to local multiplayer on same device
+3. **Limited History Persistence**: Game history is stored in memory (clears on page refresh)
+4. **Mobile Gestures**: No swipe gestures for mobile play (click/tap only)
 
-- Code structure & readability
-- Component design and reusability
-- State management (hooks, context, etc.)
-- Handling of edge cases
-- UX / UI clarity and feedback
-- How you handle game rules and constraints
-- Commit history (nice to have, not mandatory)
+### Known Issues:
 
-We are **not** expecting a production-ready app, but we want to see how you think, design, and write front-end code.
+- None reported - all bugs from requirements have been fixed:
+  - ✓ Fixed: Only winning cells highlighted (not all same-player cells)
+  - ✓ Fixed: Smooth status animations without layout jumps
+  - ✓ Fixed: Alternating starting players implemented
+  - ✓ Fixed: Persian numbers conversion across entire app
 
----
+## 🔧 Technical Implementation Details
 
-## ⏱ Time Expectations
+### State Management:
 
-We don’t expect you to spend a huge amount of time on this.
+- **React useState/useEffect** for local component state
+- **Zustand** store prepared for global state (if needed for scaling)
+- **TypeScript interfaces** for type-safe state management
 
-- Focus on:
-  - Completing the **core game logic**
-  - Having a **working UI**
-  - Writing **clean, understandable** code
+### Performance Optimizations:
 
-Polish is welcome but secondary to clarity and correctness.
+- **Memoized calculations** for win detection
+- **CSS animations** instead of JavaScript for better performance
+- **Virtualized lists** for game history (if many entries)
+- **Lazy loading** ready for component expansion
 
----
+### Code Structure:
 
-## 🧠 Ambiguities & Assumptions
+```
+src/
+├── page/                   # Next.js Page Router pages
+├── components/             # Reusable React components
+│   ├── GameStats.tsx       # Game statistics sidebar
+│   └── game.t sx           # Main Game component
+├── types/                  # TypeScript type definitions
+├── styles/                 # Global styles
+├── utils/                  # Utility functions
+│   └── persianNumber.ts    # Persian number conversion
+└── stores/          # Zustand stores (optional)
+```
 
-If anything in the challenge description feels unclear or missing:
+## 🎯 Future Improvements (With More Time)
 
-- Make a reasonable assumption.
-- Document it in your project `README.md` or your Pull Request description.
+### High Priority:
 
-Creativity, initiative, and good communication are highly appreciated.
+1. **AI Opponent**: Implement minimax algorithm for single-player mode
+2. **Online Multiplayer**: Add real-time multiplayer using WebSockets
+3. **Persistence**: Save game history to IndexedDB for persistence across sessions
+4. **Sound Effects**: Add audio feedback for moves, wins, and draws
 
----
+### Medium Priority:
 
-## 🛠 Notes
+5. **Difficulty Levels**: Easy, Medium, Hard AI levels
+6. **Game Variations**: Support for 4x4, 5x5 boards
+7. **Themes**: Dark mode and custom color themes
+8. **Animations**: More sophisticated winning animations
 
-- You may use any additional libraries, but **simpler is usually better**.
-- Do not use AI-generated code without understanding and owning it.
-- Make sure your code reflects your own skills and style.
+### Low Priority:
 
----
+9. **Player Profiles**: Create and save player profiles
+10. **Tournament Mode**: Best of 3/5/7 series
+11. **Replay System**: Watch replays of previous games
+12. **Social Features**: Share wins on social media
 
-Happy coding! We’re excited to see what you build. 🚀
+### Technical Enhancements:
+
+13. **PWA Support**: Install as progressive web app
+14. **Offline Play**: Full offline functionality
+15. **Accessibility**: ARIA labels and keyboard navigation
+16. **Unit Tests**: Comprehensive test coverage
+
+## 📊 Testing
+
+### Manual Testing Performed:
+
+- ✅ All win conditions (8 possible winning lines)
+- ✅ Draw condition
+- ✅ Game reset functionality
+- ✅ Persian number conversion
+- ✅ RTL layout correctness
+- ✅ Responsive design (mobile, tablet, desktop)
+- ✅ Browser compatibility (Chrome, Firefox, Safari)
+
+### To Run Tests (if added):
+
+```bash
+npm test
+```
+
+## 🤝 Contribution
+
+This project was developed as a technical challenge. While it's a complete implementation, the architecture is designed to be:
+
+1. **Extensible**: Easy to add new features
+2. **Maintainable**: Clean, commented code with TypeScript
+3. **Scalable**: State management ready for complex features
+4. **Localized**: Easy to add more language support
+
+## 📞 Support
+
+For any issues running the application:
+
+1. Ensure Node.js version is 18+
+2. Clear npm cache: `npm cache clean --force`
+3. Delete node_modules and reinstall: `rm -rf node_modules && npm install`
+4. Check browser console for errors
+
+**Developed with attention to detail, clean code practices, and user experience.**
