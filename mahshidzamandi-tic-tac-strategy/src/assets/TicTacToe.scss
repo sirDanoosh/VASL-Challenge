@@ -1,0 +1,83 @@
+.game-container {
+  width: 100%;
+  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-title {
+  margin-bottom: 16px;
+  font-weight: bold;
+}
+
+.game-status {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+}
+
+.board {
+  position: relative;
+  width: 300px;
+  height: 300px;
+}
+
+.grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+}
+
+.grid-cell {
+  border: 2px groove #082677;
+}
+
+.cells {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+}
+
+.cell-button {
+  border: none;
+  background: transparent;
+  font-weight: bold;
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #55b1e7;
+}
+
+.cell-button.win {
+  color: #ffc107;
+}
+
+.board.disabled {
+  background-color: #e0e0e0;
+}
+
+.board.disabled .cell-button {
+  color: #555;
+  cursor: not-allowed;
+}
+
+.reset-btn {
+  margin-top: 25px;
+  padding: 8px 32px;
+  background: #7161ff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+}
