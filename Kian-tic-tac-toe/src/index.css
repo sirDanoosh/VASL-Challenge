@@ -1,0 +1,14 @@
+@font-face {
+  font-family: Bogle;
+  src: url("../src/assets/fonts/BBHBogle-Regular.ttf");
+}
+@font-face {
+  font-family: Archivo;
+  src: url("../src/assets/fonts/ArchivoBlack-Regular.ttf");
+}
+
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-xs: 20rem;
+}
