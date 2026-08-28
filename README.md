@@ -1,158 +1,86 @@
-# 🎮 ReactJS Code Challenges – Game Edition
+# Tic-Tac Strategy
 
-Welcome!  
-This repository is used as a **code challenge** for front-end / React developers who want to join our team.
+A Persian, right-to-left strategy game based on tic-tac-toe. Each player can
+keep only three marks on the board, so placing a fourth mark removes the oldest
+one and changes the available winning paths.
 
-You will choose **one** of the games below, implement it using **React** (and optionally TypeScript, CSS/Tailwind, etc.), and submit your solution as a **Pull Request**.
+## Features
 
----
+- Fully Persian interface with native RTL layout
+- Responsive game board for mobile and desktop
+- Oldest-mark indicator before a mark is removed
+- Winning-line highlighting and draw detection
+- Match score that continues across rounds
+- Keyboard-friendly controls and accessible board labels
+- Persian number formatting throughout the interface
 
-## 📌 Available Challenges
+## Game rules
 
-Detailed descriptions are in [`CHALLENGES.md`](./CHALLENGES.md), but here’s the list:
+1. Players **X** and **O** take turns choosing an empty cell.
+2. A player can have at most three marks on the board.
+3. Placing a fourth mark removes that player's oldest mark first.
+4. The first player to complete a row, column, or diagonal wins.
+5. The round ends in a draw after 20 moves without a winner.
 
-1. Tic-Tac Strategy
-2. Memory Card Flip Game
-3. Color Guessing Game
-4. Sliding Puzzle (15 Puzzle)
-5. Knight’s Hunt on the Chessboard
-6. Minesweeper (Mine-Sweeper Game)
-7. Conway’s Game of Life
+## Tech stack
 
-Pick **one** that fits your skills and interests best.  
-Implementing more than one is optional but not required.
+- [React 19](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite 8](https://vite.dev/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [tailwind-merge](https://github.com/dcastil/tailwind-merge)
 
----
+## Getting started
 
-## 🧱 Tech Requirements
+### Prerequisites
 
-- Must use **React** (plain React, Vite, CRA, Next.js, etc. are all acceptable).
-- You **may** use:
-  - TypeScript
-  - CSS / SCSS / CSS Modules / Tailwind
-  - Any UI library (MUI, shadcn, etc.)
-- Keep it **simple, readable, and maintainable**. We care more about:
-  - Clean code and structure
-  - Good state management and logic
-  - Reusable components
-  - Reasonable folder structure
-  - Clear UX and reasonable styling
+- Node.js `20.19+` or `22.12+`
+- [pnpm](https://pnpm.io/)
 
-No need for pixel-perfect designs or heavy architecture. Clarity > complexity.
+### Installation
 
----
+```bash
+git clone <repository-url>
+cd test-vite
+pnpm install
+pnpm dev
+```
 
-## 📂 Project Structure & Naming
+Vite will print the local development URL in the terminal, usually
+`http://localhost:5173`.
 
-1. **Fork** this repository to your own GitHub account.
-2. In the root of your fork, create a folder named:
+## Available scripts
 
-   ```txt
-   yourName-challengeName
-   ```
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Start the development server with hot reload |
+| `pnpm build` | Type-check and create a production build |
+| `pnpm lint` | Check the codebase with ESLint |
+| `pnpm preview` | Preview the production build locally |
 
-   Examples:
+## Project structure
 
-   ```txt
-   alexSmith-tic-tac-strategy
-   johnDoe-game-of-life
-   ```
+```text
+src/
+├── components/   # Reusable interface and game components
+├── constants/    # Board configuration and game limits
+├── hooks/        # React game-state management
+├── pages/        # Page-level composition
+├── types/        # Shared TypeScript domain types
+├── utils/        # Pure game rules and formatting helpers
+├── App.tsx       # Application root
+├── App.css       # Small global interaction styles
+├── index.css     # Tailwind theme and global RTL styles
+└── main.tsx      # React entry point
+```
 
-3. Inside that folder, create your project:
+## Implementation notes
 
-   ```txt
-   yourName-challengeName/
-   ├─ README.md          // how to run, tech stack, notes
-   ├─ package.json
-   ├─ src/
-   └─ ...
-   ```
+The game rules are implemented as pure functions in `src/utils/game.ts`, while
+`src/hooks/useTicTacStrategy.ts` connects those rules to React state. UI
+components receive state through props and do not contain game transitions.
+Conditional Tailwind classes are resolved directly with `tailwind-merge`.
 
-You can use any React setup you prefer, as long as we can run it locally.
-
----
-
-## ▶️ Candidate README Requirements
-
-Inside **your** project folder (`yourName-challengeName/README.md`), please describe:
-
-- Which challenge you implemented
-- Your chosen tech stack (React + anything else)
-- How to install and run the project, for example:
-
-  ```bash
-  npm install
-  npm run dev
-  ```
-
-- Any assumptions, limitations, or known issues
-- Optional: What you would improve with more time
-
-We should be able to clone your fork, install, and run the game with minimal effort.
-
----
-
-## 🚀 Submission Process
-
-1. **Fork** this repository.
-2. Create your folder as described above.
-3. Implement your chosen game.
-4. Make sure everything runs locally without errors or failing builds.
-5. Commit your changes with meaningful commit messages.
-6. Push your changes to your fork.
-7. Open a **Pull Request** to this repository’s `main` branch.
-8. Submit your CV to our job-position
-
-Please read [`SUBMISSION_GUIDE.md`](./SUBMISSION_GUIDE.md) for detailed PR instructions, naming, and expectations.
-
----
-
-## ✅ What We Evaluate
-
-We’ll look at:
-
-- Code structure & readability
-- Component design and reusability
-- State management (hooks, context, etc.)
-- Handling of edge cases
-- UX / UI clarity and feedback
-- How you handle game rules and constraints
-- Commit history (nice to have, not mandatory)
-
-We are **not** expecting a production-ready app, but we want to see how you think, design, and write front-end code.
-
----
-
-## ⏱ Time Expectations
-
-We don’t expect you to spend a huge amount of time on this.
-
-- Focus on:
-  - Completing the **core game logic**
-  - Having a **working UI**
-  - Writing **clean, understandable** code
-
-Polish is welcome but secondary to clarity and correctness.
-
----
-
-## 🧠 Ambiguities & Assumptions
-
-If anything in the challenge description feels unclear or missing:
-
-- Make a reasonable assumption.
-- Document it in your project `README.md` or your Pull Request description.
-
-Creativity, initiative, and good communication are highly appreciated.
-
----
-
-## 🛠 Notes
-
-- You may use any additional libraries, but **simpler is usually better**.
-- Do not use AI-generated code without understanding and owning it.
-- Make sure your code reflects your own skills and style.
-
----
-
-Happy coding! We’re excited to see what you build. 🚀
+The document language and direction are defined at the HTML level with
+`lang="fa"` and `dir="rtl"`, allowing browsers and assistive technologies to
+handle the Persian interface correctly.
